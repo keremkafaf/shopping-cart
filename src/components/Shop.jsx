@@ -2,6 +2,8 @@ import { useEffect, useState } from "react";
 import { Box, Button, Paper, Typography, Alert } from "@mui/material";
 import { useNavigate } from "react-router";
 
+import Cart from "./Cart";
+
 const Shop = () => {
   const navigate = useNavigate();
 

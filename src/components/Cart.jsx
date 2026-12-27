@@ -1,7 +1,9 @@
-const Cart = () => {
+const Cart = ({ cart }) => {
   return (
     <>
-      <p>CART PAGE</p>
+      {cart.map((id) => (
+        <p key={id}>{id}</p>
+      ))}
     </>
   );
 };
