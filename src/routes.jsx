@@ -14,11 +14,6 @@ const routes = [
     element: <Shop />,
     errorElement: <ErrorPage />,
   },
-  {
-    path: "/cart",
-    element: <Cart />,
-    errorElement: <ErrorPage />,
-  },
 ];
 
 export default routes;

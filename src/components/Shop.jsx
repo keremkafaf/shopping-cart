@@ -171,6 +171,8 @@ const Shop = () => {
         open={isCartOpen}
         onClose={() => setIsCartOpen(false)}
         cart={cart}
+        products={data}
+        setCart={setCart}
       />
     </Box>
   );
