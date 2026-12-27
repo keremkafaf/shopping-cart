@@ -8,16 +8,16 @@ const routes = [
     path: "/",
     element: <App />,
     errorElement: <ErrorPage />,
-    children: [
-      {
-        path: "shop",
-        element: <Shop />,
-      },
-      {
-        path: "cart",
-        element: <Cart />,
-      },
-    ],
+  },
+  {
+    path: "/shop",
+    element: <Shop />,
+    errorElement: <ErrorPage />,
+  },
+  {
+    path: "/cart",
+    element: <Cart />,
+    errorElement: <ErrorPage />,
   },
 ];
 

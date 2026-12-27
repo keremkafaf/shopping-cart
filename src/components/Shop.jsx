@@ -1,16 +1,14 @@
 import { useEffect, useState } from "react";
 import { Box, Button, Paper, Typography, Alert } from "@mui/material";
-import { useNavigate } from "react-router";
-
 import Cart from "./Cart";
 
 const Shop = () => {
-  const navigate = useNavigate();
-
-  const [cart, addToCart] = useState([]);
+  const [cart, setCart] = useState([]);
   const [data, setData] = useState(null);
   const [error, setError] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [showAlert, setShowAlert] = useState(false);
+  const [isCartOpen, setIsCartOpen] = useState(false);
 
   useEffect(() => {
     fetch("https://fakestoreapi.com/products")
@@ -20,14 +18,10 @@ const Shop = () => {
         }
         return res.json();
       })
-      .then((res) => {
-        setData(res);
-      })
-      .catch((error) => {
-        setError(error);
-      })
+      .then((res) => setData(res))
+      .catch((err) => setError(err))
       .finally(() => {
-        setTimeout(() => setLoading(false), 350); // mockup delay for realism...
+        setTimeout(() => setLoading(false), 350);
       });
   }, []);
 
@@ -36,9 +30,9 @@ const Shop = () => {
       <Box
         sx={{
           display: "flex",
-          justifyContent: "center", // horizontal centering
-          alignItems: "center", // vertical centering
-          minHeight: "100vh", // full viewport height
+          justifyContent: "center",
+          alignItems: "center",
+          minHeight: "100vh",
         }}
       >
         <Alert variant="filled" severity="warning">
@@ -51,15 +45,13 @@ const Shop = () => {
   if (error) return <p>A network error was encountered</p>;
 
   const handleAddCart = (id) => {
-    console.log(`selected: ${id}`);
+    if (cart.includes(id)) {
+      setShowAlert(true);
+      setTimeout(() => setShowAlert(false), 1000);
+      return;
+    }
 
-    // add item to the cart state
-    addToCart((prevCart) => [...prevCart, id]);
-  };
-  const handleGoCart = () => {
-    console.log(`redirecting to /cart/`);
-
-    navigate("/cart"); // redirecting to ' localhost../cart '
+    setCart((prevCart) => [...prevCart, id]);
   };
 
   return (
@@ -73,6 +65,21 @@ const Shop = () => {
         p: 3,
       }}
     >
+      {showAlert && (
+        <Alert
+          severity="error"
+          sx={{
+            position: "fixed",
+            top: 16,
+            left: "50%",
+            transform: "translateX(-50%)",
+            zIndex: 1000,
+          }}
+        >
+          You already have this in your cart
+        </Alert>
+      )}
+
       <Button
         variant="contained"
         sx={{
@@ -82,9 +89,9 @@ const Shop = () => {
           textTransform: "none",
           borderRadius: 2,
         }}
-        onClick={() => handleGoCart()}
+        onClick={() => setIsCartOpen(true)}
       >
-        Go to cart
+        Go to cart ({cart.length})
       </Button>
 
       <Box
@@ -158,6 +165,13 @@ const Shop = () => {
           </Paper>
         ))}
       </Box>
+
+      {/* sending data and state as prop to switch drawer (sidebar) on/off */}
+      <Cart
+        open={isCartOpen}
+        onClose={() => setIsCartOpen(false)}
+        cart={cart}
+      />
     </Box>
   );
 };
