@@ -5,6 +5,7 @@ import { useNavigate } from "react-router";
 const Shop = () => {
   const navigate = useNavigate();
 
+  const [cart, addToCart] = useState([]);
   const [data, setData] = useState(null);
   const [error, setError] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -30,17 +31,18 @@ const Shop = () => {
 
   if (loading) {
     return (
-      <div
-        style={{
-          alignItems: "center",
+      <Box
+        sx={{
           display: "flex",
-          justifyContent: "center",
+          justifyContent: "center", // horizontal centering
+          alignItems: "center", // vertical centering
+          minHeight: "100vh", // full viewport height
         }}
       >
         <Alert variant="filled" severity="warning">
           Loading...
         </Alert>
-      </div>
+      </Box>
     );
   }
 
@@ -48,6 +50,9 @@ const Shop = () => {
 
   const handleAddCart = (id) => {
     console.log(`selected: ${id}`);
+
+    // add item to the cart state
+    addToCart((prevCart) => [...prevCart, id]);
   };
   const handleGoCart = () => {
     console.log(`redirecting to /cart/`);
